@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ecopontos – Goiânia</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; }
+    header { background: #2e7d32; color: white; padding: 10px 16px; font-size: 1rem; font-weight: bold; }
+    #container { flex: 1; display: flex; overflow: hidden; }
+    #mapa { flex: 1; }
+    #painel { width: 290px; overflow-y: auto; padding: 12px; background: #f4f4f4; border-left: 1px solid #ddd; }
+    h2 { font-size: 0.85rem; color: #555; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .5px; }
+    .card { background: white; border-radius: 6px; padding: 10px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+    .card-nome { color: #2e7d32; font-weight: bold; font-size: 0.95rem; }
+    .card-dist { float: right; font-weight: bold; color: #1565c0; font-size: 0.85rem; }
+    .card-info { color: #555; font-size: 0.8rem; margin-top: 3px; }
+    .tags { margin-top: 5px; }
+    .tag { display: inline-block; background: #e8f5e9; color: #2e7d32; border-radius: 4px; padding: 1px 6px; font-size: 0.72rem; margin: 2px 2px 0 0; }
+    .hint { color: #aaa; font-size: 0.85rem; text-align: center; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <header>Ecopontos de Goiânia – COMURG</header>
+  <div id="container">
+    <div id="mapa"></div>
+    <div id="painel">
+      <h2>Clique no mapa para ver os mais próximos</h2>
+      <div id="lista"><p class="hint">Carregando…</p></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const mapa = L.map('mapa').setView([-16.68, -49.255], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://openstreetmap.org">OpenStreetMap</a>'
+    }).addTo(mapa);
+
+    function icone(cor) {
+      return L.divIcon({
+        html: `<div style="background:${cor};width:14px;height:14px;border-radius:50%;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,.5)"></div>`,
+        className: '', iconAnchor: [7, 7]
+      });
+    }
+
+    function card(p) {
+      const dist = p.distancia_km != null
+        ? `<span class="card-dist">${p.distancia_km} km</span>` : '';
+      const tags = p.aceita.map(m => `<span class="tag">${m}</span>`).join('');
+      return `<div class="card">
+        ${dist}<div class="card-nome">${p.nome}</div>
+        <div class="card-info">${p.endereco} · ${p.bairro}</div>
+        <div class="card-info">Horário: ${p.horario}</div>
+        <div class="tags">${tags}</div>
+      </div>`;
+    }
+
+    let marcadoresProximos = [], cursorMarcador = null;
+
+    fetch('/ecopontos/todos')
+      .then(r => r.json())
+      .then(pontos => {
+        document.getElementById('lista').innerHTML =
+          '<h2>Todos os ecopontos</h2>' + pontos.map(card).join('');
+        pontos.forEach(p => {
+          L.marker([p.lat, p.lon], { icon: icone('#2e7d32') })
+            .addTo(mapa)
+            .bindPopup(`<b>${p.nome}</b><br>${p.endereco}<br>Horário: ${p.horario}<br>${p.aceita.join(', ')}`);
+        });
+      });
+
+    mapa.on('click', ({ latlng: { lat, lng } }) => {
+      if (cursorMarcador) cursorMarcador.remove();
+      cursorMarcador = L.circleMarker([lat, lng], {
+        radius: 7, color: '#1565c0', fillColor: '#90caf9', fillOpacity: 0.9
+      }).addTo(mapa);
+
+      marcadoresProximos.forEach(m => m.remove());
+      marcadoresProximos = [];
+
+      fetch(`/ecopontos/proximos?lat=${lat}&lon=${lng}&n=3`)
+        .then(r => r.json())
+        .then(pontos => {
+          document.getElementById('lista').innerHTML =
+            '<h2>Mais próximos do ponto clicado</h2>' + pontos.map(card).join('');
+          const bounds = L.latLngBounds([[lat, lng]]);
+          pontos.forEach(p => {
+            const m = L.marker([p.lat, p.lon], { icon: icone('#1565c0') })
+              .addTo(mapa)
+              .bindPopup(`<b>${p.nome}</b><br>${p.distancia_km} km`);
+            marcadoresProximos.push(m);
+            bounds.extend([p.lat, p.lon]);
+          });
+          mapa.flyToBounds(bounds, { padding: [60, 60], maxZoom: 15 });
+        });
+    });
+  </script>
+</body>
+</html>

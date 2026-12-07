@@ -1,0 +1,135 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -49.213886,
+     -16.612281
+    ]
+   },
+   "properties": {
+    "nome": "Ecoponto Guanabara",
+    "bairro": "Jardim Guanabara II",
+    "endereco": "Rua GB-5 com Rua GB-6",
+    "horario": "Todos os dias, 7h às 22h",
+    "aceita": [
+     "entulho",
+     "restos de poda",
+     "móveis e eletrodomésticos velhos",
+     "pneus",
+     "recicláveis",
+     "óleo de cozinha usado"
+    ],
+    "operador": "Comurg",
+    "fonte": "Endereços: Jornal Opção (jul/2023). Coordenadas: github.com/Eduardo-Resende/Coleta-Certa"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -49.31597,
+     -16.741125
+    ]
+   },
+   "properties": {
+    "nome": "Ecoponto Faiçalville",
+    "bairro": "Setor Faiçalville",
+    "endereco": "Av. Nadra Bufaiçal com Av. Madri, APM",
+    "horario": "Todos os dias, 7h às 22h",
+    "aceita": [
+     "entulho",
+     "restos de poda",
+     "móveis e eletrodomésticos velhos",
+     "pneus",
+     "recicláveis",
+     "óleo de cozinha usado"
+    ],
+    "operador": "Comurg",
+    "fonte": "Endereços: Jornal Opção (jul/2023). Coordenadas: github.com/Eduardo-Resende/Coleta-Certa"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -49.389539,
+     -16.692544
+    ]
+   },
+   "properties": {
+    "nome": "Ecoponto Jardim São José",
+    "bairro": "Jardim São José",
+    "endereco": "Rua Frei Nazareno Confaloni com Rua Irmã Maria Bernarda",
+    "horario": "Todos os dias, 7h às 22h",
+    "aceita": [
+     "entulho",
+     "restos de poda",
+     "móveis e eletrodomésticos velhos",
+     "pneus",
+     "recicláveis",
+     "óleo de cozinha usado"
+    ],
+    "operador": "Comurg",
+    "fonte": "Endereços: Jornal Opção (jul/2023). Coordenadas: github.com/Eduardo-Resende/Coleta-Certa"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -49.40625,
+     -16.687657
+    ]
+   },
+   "properties": {
+    "nome": "Ecoponto Eldorado Oeste",
+    "bairro": "Parque Eldorado Oeste",
+    "endereco": "Rua Elo, 43",
+    "horario": "Todos os dias, 7h às 22h",
+    "aceita": [
+     "entulho",
+     "restos de poda",
+     "móveis e eletrodomésticos velhos",
+     "pneus",
+     "recicláveis",
+     "óleo de cozinha usado"
+    ],
+    "operador": "Comurg",
+    "fonte": "Endereços: Jornal Opção (jul/2023). Coordenadas: github.com/Eduardo-Resende/Coleta-Certa"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -49.36889,
+     -16.800509
+    ]
+   },
+   "properties": {
+    "nome": "Ecoponto Campos Dourados",
+    "bairro": "Residencial Campos Dourados",
+    "endereco": "Rua São João Del Rei, APM 07",
+    "horario": "Todos os dias, 7h às 22h",
+    "aceita": [
+     "entulho",
+     "restos de poda",
+     "móveis e eletrodomésticos velhos",
+     "pneus",
+     "recicláveis",
+     "óleo de cozinha usado"
+    ],
+    "operador": "Comurg",
+    "fonte": "Endereços: Jornal Opção (jul/2023). Coordenadas: github.com/Eduardo-Resende/Coleta-Certa"
+   }
+  }
+ ]
+}
